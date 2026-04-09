@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+}
+
+:root {
+  --background: #fdfdfd;
+  --foreground: #222222;
+  --accent: #444444;
+  --border: #eeeeee;
+  --card-bg: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--background)] text-[var(--foreground)] font-sans selection:bg-black selection:text-white;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .museum-card {
+    @apply bg-white border border-[var(--border)] shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all duration-500;
+  }
+  
+  .museum-border {
+    @apply border-b border-[var(--border)];
+  }
+
+  /* 수묵화 느낌의 텍스트 배치를 위해 자간 조절 */
+  .tracking-tight-ish {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Scroll Lock for Antigravity verification */
+.antigravity-scroll-lock {
+  overflow: hidden !important;
+}
